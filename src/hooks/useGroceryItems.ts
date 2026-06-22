@@ -9,7 +9,7 @@ export function useGroceryItems(storeId?: string | null) {
   const fetchItems = useCallback(async () => {
     let query = supabase
       .from('grocery_items')
-      .select('*, stores(name), categories(name)')
+      .select('*, stores(name, color), categories(name, color)')
       .order('is_purchased')
       .order('sort_order')
 
@@ -54,7 +54,7 @@ export function useGroceryItems(storeId?: string | null) {
         category_id: categoryId ?? null,
         sort_order: maxOrder,
       })
-      .select('*, stores(name), categories(name)')
+      .select('*, stores(name, color), categories(name, color)')
       .single()
 
     if (error) {
@@ -75,6 +75,19 @@ export function useGroceryItems(storeId?: string | null) {
       .update({ is_purchased: !item.is_purchased })
       .eq('id', id)
 
+    if (error) fetchItems()
+  }
+
+  const updateItem = async (id: string, updates: { name?: string; store_id?: string | null; category_id?: string | null }) => {
+    setItems(prev => prev.map(i => i.id === id ? { ...i, ...updates } : i))
+
+    const { error } = await supabase
+      .from('grocery_items')
+      .update(updates)
+      .eq('id', id)
+
+    // Re-fetch to get updated joined store/category names
+    await fetchItems()
     if (error) fetchItems()
   }
 
@@ -101,17 +114,18 @@ export function useGroceryItems(storeId?: string | null) {
     const unpurchased = items.filter(i => !i.is_purchased)
     const purchased = items.filter(i => i.is_purchased)
 
-    const groups: Record<string, { categoryName: string; items: GroceryItem[] }> = {}
+    const groups: Record<string, { categoryName: string; categoryColor: string | null; items: GroceryItem[] }> = {}
 
     for (const item of unpurchased) {
       const key = item.category_id ?? 'uncategorized'
       const name = item.categories?.name ?? 'Uncategorized'
-      if (!groups[key]) groups[key] = { categoryName: name, items: [] }
+      const color = item.categories?.color ?? null
+      if (!groups[key]) groups[key] = { categoryName: name, categoryColor: color, items: [] }
       groups[key].items.push(item)
     }
 
     return { groups, purchased }
   }
 
-  return { items, loading, addItem, togglePurchased, deleteItem, clearPurchased, groupedByCategory, refetch: fetchItems }
+  return { items, loading, addItem, togglePurchased, updateItem, deleteItem, clearPurchased, groupedByCategory, refetch: fetchItems }
 }

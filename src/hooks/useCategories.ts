@@ -31,6 +31,7 @@ export function useCategories() {
     const optimistic: Category = {
       id: crypto.randomUUID(),
       name,
+      color: null,
       sort_order: maxOrder,
       created_at: new Date().toISOString(),
     }
@@ -56,6 +57,13 @@ export function useCategories() {
     if (error) fetchCategories()
   }
 
+  const updateCategoryColor = async (id: string, color: string) => {
+    setCategories(prev => prev.map(c => c.id === id ? { ...c, color } : c))
+
+    const { error } = await supabase.from('categories').update({ color }).eq('id', id)
+    if (error) fetchCategories()
+  }
+
   const deleteCategory = async (id: string) => {
     const prev = categories
     setCategories(c => c.filter(cat => cat.id !== id))
@@ -64,5 +72,5 @@ export function useCategories() {
     if (error) setCategories(prev)
   }
 
-  return { categories, loading, addCategory, renameCategory, deleteCategory, refetch: fetchCategories }
+  return { categories, loading, addCategory, renameCategory, updateCategoryColor, deleteCategory, refetch: fetchCategories }
 }

@@ -30,6 +30,7 @@ export function useStores() {
     const optimistic: Store = {
       id: crypto.randomUUID(),
       name,
+      color: null,
       sort_order: maxOrder,
       created_at: new Date().toISOString(),
     }
@@ -55,6 +56,13 @@ export function useStores() {
     if (error) fetchStores()
   }
 
+  const updateStoreColor = async (id: string, color: string) => {
+    setStores(prev => prev.map(s => s.id === id ? { ...s, color } : s))
+
+    const { error } = await supabase.from('stores').update({ color }).eq('id', id)
+    if (error) fetchStores()
+  }
+
   const deleteStore = async (id: string) => {
     const prev = stores
     setStores(s => s.filter(st => st.id !== id))
@@ -63,5 +71,5 @@ export function useStores() {
     if (error) setStores(prev)
   }
 
-  return { stores, loading, addStore, renameStore, deleteStore, refetch: fetchStores }
+  return { stores, loading, addStore, renameStore, updateStoreColor, deleteStore, refetch: fetchStores }
 }

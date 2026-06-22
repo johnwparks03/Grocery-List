@@ -3,24 +3,28 @@ import { StoreList } from '../components/stores/StoreList'
 import { StoreForm } from '../components/stores/StoreForm'
 
 export function StoresPage() {
-  const { stores, loading, addStore, renameStore, deleteStore } = useStores()
+  const { stores, loading, addStore, renameStore, updateStoreColor, deleteStore } = useStores()
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="text-text-muted">Loading...</div>
+        <div className="text-faint">Loading...</div>
       </div>
     )
   }
 
   return (
-    <div>
-      <header className="px-4 pt-4 pb-2">
-        <h1 className="text-xl font-bold text-text">Stores</h1>
-        <p className="text-sm text-text-muted mt-1">Manage the stores you shop at</p>
+    <div className="pb-40">
+      <header className="px-[22px] pt-[14px]">
+        <div className="text-[13px] font-semibold text-eyebrow tracking-[0.04em]">WHERE YOU SHOP</div>
+        <h1 className="text-[30px] font-bold tracking-[-0.02em] text-text mt-[3px]">Stores</h1>
+        <p className="text-[14px] text-text-muted mt-1">Manage the stores you shop at</p>
       </header>
 
-      <StoreList stores={stores} onRename={renameStore} onDelete={deleteStore} />
+      <div className="mt-[18px]">
+        <StoreList stores={stores} onRename={renameStore} onUpdateColor={updateStoreColor} onDelete={deleteStore} />
+      </div>
+
       <StoreForm onAdd={addStore} />
     </div>
   )
