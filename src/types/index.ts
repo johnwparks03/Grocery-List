@@ -1,0 +1,25 @@
+export interface Store {
+  id: string
+  name: string
+  sort_order: number
+  created_at: string
+}
+
+export interface Category {
+  id: string
+  name: string
+  sort_order: number
+  created_at: string
+}
+
+export interface GroceryItem {
+  id: string
+  name: string
+  store_id: string | null
+  category_id: string | null
+  is_purchased: boolean
+  sort_order: number
+  created_at: string
+  stores?: { name: string } | null
+  categories?: { name: string } | null
+}
