@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #16a34a;
-  --color-primary-light: #22c55e;
-  --color-primary-dark: #15803d;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f3f4f6;
-  --color-danger: #ef4444;
-  --color-danger-dark: #dc2626;
-  --color-text: #111827;
-  --color-text-muted: #6b7280;
-  --color-border: #e5e7eb;
-}
+  --color-primary: #6b8e3e;
+  --color-primary-dark: #5a7a32;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-surface: #1f2937;
-    --color-surface-alt: #111827;
-    --color-text: #f9fafb;
-    --color-text-muted: #9ca3af;
-    --color-border: #374151;
-  }
+  --color-surface: #fffdf9;
+  --color-surface-alt: #f7f1e7;
+
+  --color-text: #3f3325;
+  --color-text-muted: #8a7a63;
+
+  --color-border: #e7dcc7;
+  --color-danger: #c0573a;
+
+  --color-eyebrow: #a98d5f;
+  --color-tag-bg: #f1e7d5;
+  --color-tag-text: #a98d5f;
+  --color-faint: #b3a182;
+  --color-divider: #f1e9da;
+  --color-accent-warm: #cf8b4a;
+
+  --color-icon-muted: #c5b596;
+  --color-nav-inactive: #bdaa8b;
+
+  --color-confirm-bg: #fbf1ea;
+  --color-cancel-bg: #f3ece1;
+  --color-edit-bg: #fbf6ee;
 }
 
 html, body, #root {
@@ -33,4 +38,13 @@ body {
   background-color: var(--color-surface-alt);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

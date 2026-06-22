@@ -13,6 +13,7 @@ export function AddItemForm({ stores, categories, defaultStoreId, onAdd }: Props
   const [storeId, setStoreId] = useState<string | null>(defaultStoreId)
   const [categoryId, setCategoryId] = useState<string | null>(null)
 
+
   useEffect(() => {
     setStoreId(defaultStoreId)
   }, [defaultStoreId])
@@ -21,7 +22,6 @@ export function AddItemForm({ stores, categories, defaultStoreId, onAdd }: Props
     e.preventDefault()
     const trimmed = name.trim()
     if (!trimmed) return
-
     onAdd(trimmed, storeId, categoryId)
     setName('')
   }
@@ -29,13 +29,13 @@ export function AddItemForm({ stores, categories, defaultStoreId, onAdd }: Props
   return (
     <form
       onSubmit={handleSubmit}
-      className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-0 right-0 bg-surface border-t border-border px-4 py-3 z-40"
+      className="fixed bottom-[calc(3.5rem+env(safe-area-inset-bottom))] left-0 right-0 z-40"
     >
-      <div className="flex gap-2 mb-2">
+      <div className="flex gap-[10px] px-[18px] pt-2 pb-1.5 bg-[rgba(247,241,231,0.94)] backdrop-blur-[8px]">
         <select
           value={storeId ?? ''}
           onChange={e => setStoreId(e.target.value || null)}
-          className="flex-1 text-sm px-3 py-2 rounded-lg bg-surface-alt border border-border text-text"
+          className="flex-1 px-[18px] py-[11px] rounded-full bg-surface border border-border text-[14px] text-text appearance-none"
         >
           <option value="">No store</option>
           {stores.map(s => (
@@ -45,7 +45,7 @@ export function AddItemForm({ stores, categories, defaultStoreId, onAdd }: Props
         <select
           value={categoryId ?? ''}
           onChange={e => setCategoryId(e.target.value || null)}
-          className="flex-1 text-sm px-3 py-2 rounded-lg bg-surface-alt border border-border text-text"
+          className="flex-1 px-[18px] py-[11px] rounded-full bg-surface border border-border text-[14px] text-text appearance-none"
         >
           <option value="">No category</option>
           {categories.map(c => (
@@ -53,20 +53,22 @@ export function AddItemForm({ stores, categories, defaultStoreId, onAdd }: Props
           ))}
         </select>
       </div>
-      <div className="flex gap-2">
+      <div className="flex gap-[10px] px-[18px] pb-3 pt-1.5 bg-[rgba(247,241,231,0.94)] backdrop-blur-[8px]">
         <input
           type="text"
           value={name}
           onChange={e => setName(e.target.value)}
-          placeholder="Add an item..."
-          className="flex-1 px-4 py-3 rounded-lg bg-surface-alt border border-border text-base text-text placeholder:text-text-muted"
+          placeholder="Add to your list…"
+          className="flex-1 px-[18px] py-[13px] rounded-full bg-surface border border-border text-[15px] text-text placeholder:text-faint focus:outline-none focus:border-primary"
         />
         <button
           type="submit"
           disabled={!name.trim()}
-          className="px-5 py-3 rounded-lg bg-primary text-white font-medium text-base disabled:opacity-40 transition-opacity"
+          className="shrink-0 w-[50px] h-[50px] rounded-full bg-primary flex items-center justify-center disabled:opacity-40 transition-opacity"
         >
-          Add
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fffdf9" strokeWidth={2.5} strokeLinecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
         </button>
       </div>
     </form>

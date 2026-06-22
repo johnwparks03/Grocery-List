@@ -3,7 +3,7 @@ import { BottomNav } from './BottomNav'
 
 export function AppShell() {
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-surface-alt">
       <main className="flex-1 overflow-y-auto pb-20">
         <Outlet />
       </main>
