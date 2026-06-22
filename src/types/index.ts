@@ -1,6 +1,7 @@
 export interface Store {
   id: string
   name: string
+  color: string | null
   sort_order: number
   created_at: string
 }
@@ -8,6 +9,7 @@ export interface Store {
 export interface Category {
   id: string
   name: string
+  color: string | null
   sort_order: number
   created_at: string
 }
@@ -20,6 +22,6 @@ export interface GroceryItem {
   is_purchased: boolean
   sort_order: number
   created_at: string
-  stores?: { name: string } | null
-  categories?: { name: string } | null
+  stores?: { name: string; color: string | null } | null
+  categories?: { name: string; color: string | null } | null
 }
