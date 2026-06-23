@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { useStores } from '../hooks/useStores'
 import { useCategories } from '../hooks/useCategories'
 import { useGroceryItems } from '../hooks/useGroceryItems'
