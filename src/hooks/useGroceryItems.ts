@@ -10,6 +10,7 @@ export function useGroceryItems(storeId?: string | null) {
     let query = supabase
       .from('grocery_items')
       .select('*, stores(name, color), categories(name, color)')
+      .order('is_archived')
       .order('is_purchased')
       .order('sort_order')
 
@@ -41,6 +42,7 @@ export function useGroceryItems(storeId?: string | null) {
       store_id: itemStoreId ?? null,
       category_id: categoryId ?? null,
       is_purchased: false,
+      is_archived: false,
       sort_order: maxOrder,
       created_at: new Date().toISOString(),
     }
@@ -99,6 +101,28 @@ export function useGroceryItems(storeId?: string | null) {
     if (error) setItems(prev)
   }
 
+  const archiveItem = async (id: string) => {
+    setItems(prev => prev.map(i => i.id === id ? { ...i, is_archived: true, is_purchased: false } : i))
+
+    const { error } = await supabase
+      .from('grocery_items')
+      .update({ is_archived: true, is_purchased: false })
+      .eq('id', id)
+
+    if (error) fetchItems()
+  }
+
+  const unarchiveItem = async (id: string) => {
+    setItems(prev => prev.map(i => i.id === id ? { ...i, is_archived: false } : i))
+
+    const { error } = await supabase
+      .from('grocery_items')
+      .update({ is_archived: false })
+      .eq('id', id)
+
+    if (error) fetchItems()
+  }
+
   const clearPurchased = async () => {
     const purchased = items.filter(i => i.is_purchased)
     if (purchased.length === 0) return
@@ -111,8 +135,10 @@ export function useGroceryItems(storeId?: string | null) {
   }
 
   const groupedByCategory = () => {
-    const unpurchased = items.filter(i => !i.is_purchased)
-    const purchased = items.filter(i => i.is_purchased)
+    const active = items.filter(i => !i.is_archived)
+    const unpurchased = active.filter(i => !i.is_purchased)
+    const purchased = active.filter(i => i.is_purchased)
+    const archived = items.filter(i => i.is_archived)
 
     const groups: Record<string, { categoryName: string; categoryColor: string | null; items: GroceryItem[] }> = {}
 
@@ -124,8 +150,8 @@ export function useGroceryItems(storeId?: string | null) {
       groups[key].items.push(item)
     }
 
-    return { groups, purchased }
+    return { groups, purchased, archived }
   }
 
-  return { items, loading, addItem, togglePurchased, updateItem, deleteItem, clearPurchased, groupedByCategory, refetch: fetchItems }
+  return { items, loading, addItem, togglePurchased, updateItem, deleteItem, archiveItem, unarchiveItem, clearPurchased, groupedByCategory, refetch: fetchItems }
 }

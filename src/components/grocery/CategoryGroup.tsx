@@ -12,9 +12,10 @@ interface Props {
   onToggle: (id: string) => void
   onUpdate: (id: string, updates: { name?: string; store_id?: string | null; category_id?: string | null }) => void
   onDelete: (id: string) => void
+  onArchive?: (id: string) => void
 }
 
-export function CategoryGroup({ categoryName, categoryColor, items, showStore, stores, categories, onToggle, onUpdate, onDelete }: Props) {
+export function CategoryGroup({ categoryName, categoryColor, items, showStore, stores, categories, onToggle, onUpdate, onDelete, onArchive }: Props) {
   if (items.length === 0) return null
 
   const dotColor = categoryColor || getCategoryColor(categoryName)
@@ -36,6 +37,7 @@ export function CategoryGroup({ categoryName, categoryColor, items, showStore, s
           onToggle={onToggle}
           onUpdate={onUpdate}
           onDelete={onDelete}
+          onArchive={onArchive}
         />
       ))}
     </div>

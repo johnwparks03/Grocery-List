@@ -20,6 +20,7 @@ export interface GroceryItem {
   store_id: string | null
   category_id: string | null
   is_purchased: boolean
+  is_archived: boolean
   sort_order: number
   created_at: string
   stores?: { name: string; color: string | null } | null

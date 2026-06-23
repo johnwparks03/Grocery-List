@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useStores } from '../hooks/useStores'
 import { useCategories } from '../hooks/useCategories'
 import { useGroceryItems } from '../hooks/useGroceryItems'
@@ -11,9 +11,10 @@ export function GroceryListPage() {
   const [activeStoreId, setActiveStoreId] = useState<string | null>(null)
   const { stores } = useStores()
   const { categories } = useCategories()
-  const { loading, addItem, togglePurchased, updateItem, deleteItem, clearPurchased, groupedByCategory } = useGroceryItems(activeStoreId)
+  const { loading, addItem, togglePurchased, updateItem, deleteItem, archiveItem, unarchiveItem, clearPurchased, groupedByCategory } = useGroceryItems(activeStoreId)
 
-  const { groups, purchased } = groupedByCategory()
+  const { groups, purchased, archived } = groupedByCategory()
+  const [savedExpanded, setSavedExpanded] = useState(false)
   const showStore = activeStoreId === null
 
   const [defaultStoreId, setDefaultStoreId] = useState<string | null>(null)
@@ -72,6 +73,7 @@ export function GroceryListPage() {
             onToggle={togglePurchased}
             onUpdate={updateItem}
             onDelete={deleteItem}
+            onArchive={archiveItem}
           />
         ))}
 
@@ -98,6 +100,44 @@ export function GroceryListPage() {
                 onToggle={togglePurchased}
                 onUpdate={updateItem}
                 onDelete={deleteItem}
+                onArchive={archiveItem}
+              />
+            ))}
+          </div>
+        )}
+
+        {archived.length > 0 && (
+          <div className="mx-[18px] mt-[14px] mb-[14px] bg-surface rounded-[22px] p-[6px_4px_8px] shadow-[0_6px_18px_-8px_rgba(95,75,40,0.25)]">
+            <button
+              onClick={() => setSavedExpanded(!savedExpanded)}
+              className="flex items-center justify-between w-full px-4 pt-3 pb-2"
+            >
+              <div className="flex items-center gap-[10px]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="text-accent-warm">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+                </svg>
+                <span className="text-[13px] font-semibold text-faint">
+                  Saved for later ({archived.length})
+                </span>
+              </div>
+              <svg
+                width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"
+                className={`text-faint transition-transform ${savedExpanded ? 'rotate-180' : ''}`}
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            {savedExpanded && archived.map(item => (
+              <GroceryItemRow
+                key={item.id}
+                item={item}
+                showStore={showStore}
+                stores={stores}
+                categories={categories}
+                onToggle={togglePurchased}
+                onUpdate={updateItem}
+                onDelete={deleteItem}
+                onUnarchive={unarchiveItem}
               />
             ))}
           </div>

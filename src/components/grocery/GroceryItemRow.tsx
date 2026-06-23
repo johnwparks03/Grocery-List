@@ -9,9 +9,11 @@ interface Props {
   onToggle: (id: string) => void
   onUpdate: (id: string, updates: { name?: string; store_id?: string | null; category_id?: string | null }) => void
   onDelete: (id: string) => void
+  onArchive?: (id: string) => void
+  onUnarchive?: (id: string) => void
 }
 
-export function GroceryItemRow({ item, showStore, stores, categories, onToggle, onUpdate, onDelete }: Props) {
+export function GroceryItemRow({ item, showStore, stores, categories, onToggle, onUpdate, onDelete, onArchive, onUnarchive }: Props) {
   const [editing, setEditing] = useState(false)
   const [editName, setEditName] = useState(item.name)
   const [editStoreId, setEditStoreId] = useState<string | null>(item.store_id)
@@ -110,11 +112,29 @@ export function GroceryItemRow({ item, showStore, stores, categories, onToggle, 
         </span>
       )}
 
-      <button onClick={startEdit} className="shrink-0 p-1 text-icon-muted hover:text-primary transition-colors">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-        </svg>
-      </button>
+      {onUnarchive ? (
+        <button onClick={() => onUnarchive(item.id)} className="shrink-0 p-1 text-accent-warm hover:text-primary transition-colors" title="Restore to list">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 14l-4-4 4-4" />
+            <path d="M5 10h11a4 4 0 010 8h-1" />
+          </svg>
+        </button>
+      ) : (
+        <>
+          {onArchive && (
+            <button onClick={() => onArchive(item.id)} className="shrink-0 p-1 text-icon-muted hover:text-accent-warm transition-colors" title="Save for later">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+              </svg>
+            </button>
+          )}
+          <button onClick={startEdit} className="shrink-0 p-1 text-icon-muted hover:text-primary transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </button>
+        </>
+      )}
       <button onClick={() => onDelete(item.id)} className="shrink-0 p-1 text-icon-muted hover:text-danger transition-colors">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
           <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
